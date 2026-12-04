@@ -1,11 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="250" viewBox="0 0 850 250">
-<rect width="100%" height="100%" rx="18" fill="#0d1117"/>
-<text x="425.0" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#58a6ff">GitHub Contribution Streak</text>
-<text x="215" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#ffffff">124</text>
-<text x="215" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#8b949e">CURRENT STREAK</text>
-<text x="425" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#ffffff">124</text>
-<text x="425" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#8b949e">LONGEST STREAK</text>
-<text x="635" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#ffffff">556</text>
-<text x="635" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#8b949e">TOTAL CONTRIBUTIONS</text>
-<text x="425" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#58a6ff">VISWA-R-R • Automatically Updated</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="250" viewBox="0 0 850 250" role="img" aria-label="GitHub streak statistics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1233"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .big { font-size: 44px; font-weight: 700; fill: #ffffff; }
+    .label { font-size: 15px; font-weight: 600; fill: #a78bfa; letter-spacing: 1px; }
+    .sub { font-size: 12.5px; fill: #8b949e; }
+    .ring { animation: draw 1.6s ease-out forwards; }
+    @keyframes draw { from { stroke-dasharray: 0 326.7; } }
+    .flame { animation: pulse 2s ease-in-out infinite; transform-origin: 425px 62px; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  </style>
+
+  <rect x="1" y="1" width="848" height="248" rx="18" fill="url(#bg)" stroke="#30363d" stroke-width="2"/>
+
+  <line x1="283" y1="40" x2="283" y2="200" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="567" y1="40" x2="567" y2="200" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Total -->
+  <text x="141" y="108" text-anchor="middle" class="big">558</text>
+  <text x="141" y="140" text-anchor="middle" class="label">TOTAL CONTRIBUTIONS</text>
+  <text x="141" y="164" text-anchor="middle" class="sub">Since Aug 2026</text>
+
+  <!-- Current streak -->
+  <g transform="translate(0,0)">
+    <circle cx="425" cy="112" r="52" fill="none" stroke="#21262d" stroke-width="8"/>
+    <circle class="ring" cx="425" cy="112" r="52" fill="none" stroke="url(#ring)" stroke-width="8"
+            stroke-linecap="round" stroke-dasharray="326.7 326.7" transform="rotate(-90 425 112)"/>
+    <g class="flame">
+      <path transform="translate(425,62) scale(0.8)" fill="url(#flame)"
+            d="M0,-14 C7,-6 13,-1 13,7 C13,14 7,19 0,19 C-7,19 -13,14 -13,7 C-13,1 -8,-3 -5,-10 C-3,-6 -1,-7 0,-14 Z"/>
+    </g>
+    <text x="425" y="124" text-anchor="middle" class="big" style="font-size:40px">125</text>
+  </g>
+  <text x="425" y="188" text-anchor="middle" class="label" style="fill:#f97316">CURRENT STREAK</text>
+  <text x="425" y="208" text-anchor="middle" class="sub">Aug 2 - Dec 4, 2026</text>
+
+  <!-- Longest streak -->
+  <text x="709" y="108" text-anchor="middle" class="big">125</text>
+  <text x="709" y="140" text-anchor="middle" class="label">LONGEST STREAK</text>
+  <text x="709" y="164" text-anchor="middle" class="sub">Aug 2 - Dec 4, 2026</text>
+
+  <text x="425" y="238" text-anchor="middle" class="sub" style="font-size:11px;fill:#6e7681">@VISWA-R-R · updated 04 Dec 2026 10:42 UTC</text>
 </svg>
