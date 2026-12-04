@@ -14,10 +14,12 @@
 <text x="53" y="144.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">11</text>
 <line x1="65" y1="85.00" x2="1065" y2="85.00" stroke="#21262d" stroke-width="1"/>
 <text x="53" y="89.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">14</text>
-<path d="M 65.00 124.29 C 565.00 124.29, 565.00 320.71, 1065.00 320.71 L 1065.00 360 L 65.00 360 Z" fill="#58a6ff" fill-opacity="0.12"/>
-<path d="M 65.00 124.29 C 565.00 124.29, 565.00 320.71, 1065.00 320.71" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 65.00 124.29 C 231.67 124.29, 231.67 320.71, 398.33 320.71 C 565.00 320.71, 565.00 340.36, 731.67 340.36 C 898.33 340.36, 898.33 360.00, 1065.00 360.00 L 1065.00 360 L 65.00 360 Z" fill="#58a6ff" fill-opacity="0.12"/>
+<path d="M 65.00 124.29 C 231.67 124.29, 231.67 320.71, 398.33 320.71 C 565.00 320.71, 565.00 340.36, 731.67 340.36 C 898.33 340.36, 898.33 360.00, 1065.00 360.00" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="65.00" cy="124.29" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>01 December 2026: 12 contributions</title></circle>
-<circle cx="1065.00" cy="320.71" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>02 December 2026: 2 contributions</title></circle>
+<circle cx="398.33" cy="320.71" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>02 December 2026: 2 contributions</title></circle>
+<circle cx="731.67" cy="340.36" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>03 December 2026: 1 contributions</title></circle>
+<circle cx="1065.00" cy="360.00" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>04 December 2026: 0 contributions</title></circle>
 <text x="65.00" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#8b949e">1</text>
-<text x="65" y="400" font-family="Arial,sans-serif" font-size="13" fill="#8b949e">This month: 14 contributions</text>
+<text x="65" y="400" font-family="Arial,sans-serif" font-size="13" fill="#8b949e">This month: 15 contributions</text>
 </svg>
