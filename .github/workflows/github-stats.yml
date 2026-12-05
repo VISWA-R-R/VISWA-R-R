@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate streak + monthly graph
+      - name: Generate stats, languages, streak + monthly graph
         env:
           # The script uses the first one that exists (GH_PAT > GH_TOKEN > GITHUB_TOKEN)
           GH_PAT: ${{ secrets.GH_PAT }}
@@ -40,7 +40,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-streak.svg assets/github-contribution-graph.svg
+          git add assets/github-streak.svg assets/github-contribution-graph.svg \
+            assets/github-stats-card.svg assets/github-languages.svg
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
