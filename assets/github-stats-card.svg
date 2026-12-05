@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="GitHub stats for VISWA-R-R">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1233"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+    <clipPath id="clip"><rect x="1" y="1" width="598" height="318" rx="18"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+    .sub { font-size: 12.5px; fill: #8b949e; }
+    .orb1 { animation: drift1 9s ease-in-out infinite alternate; }
+    .orb2 { animation: drift2 11s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform: translate(-40px, 30px); } }
+    @keyframes drift2 { to { transform: translate(50px, -25px); } }
+
+    .lbl { font-size: 14px; fill: #c9d1d9; }
+    .val { font-size: 18px; font-weight: 700; }
+    .big { font-size: 38px; font-weight: 800; fill: #ffffff; }
+    .tiny { font-size: 10.5px; font-weight: 700; fill: #a78bfa; letter-spacing: 2px; }
+    .row { opacity: 0; animation: slide .6s ease-out forwards; }
+    @keyframes slide { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+    .prog { animation: fill 1.6s ease-out forwards; }
+    @keyframes fill { from { stroke-dasharray: 0 364.4; } }
+    .pop { animation: pop 2.4s ease-in-out infinite; transform-origin: 105px 178px; }
+    @keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  </style>
+  <rect x="1" y="1" width="598" height="318" rx="18" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <circle class="orb1" cx="530" cy="40" r="80" fill="#a78bfa" opacity="0.16" filter="url(#blur)"/>
+    <circle class="orb2" cx="60" cy="290" r="80" fill="#58a6ff" opacity="0.12" filter="url(#blur)"/>
+  </g>
+  <rect x="1" y="1" width="598" height="318" rx="18" fill="none" stroke="#30363d" stroke-width="2"/>
+
+  <text x="30" y="44" class="title">Developer Stats</text>
+  <text x="30" y="64" class="sub">@VISWA-R-R · all time</text>
+
+  <circle cx="105" cy="178" r="58" fill="none" stroke="#21262d" stroke-width="10"/>
+  <circle class="prog" cx="105" cy="178" r="58" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="326.1 364.4" transform="rotate(-90 105 178)"/>
+  <g class="pop">
+    <text x="105" y="160" text-anchor="middle" class="tiny">LEVEL</text>
+    <text x="105" y="194" text-anchor="middle" class="big">28</text>
+  </g>
+  <text x="105" y="266" text-anchor="middle" class="sub">835 XP · 89% to next</text>
+
+  <g class="row" style="animation-delay:0.15s">
+    <rect x="215" y="84" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="215" y="84" width="4" height="36" rx="2" fill="#fbbf24"/>
+    <circle cx="244" cy="102" r="14" fill="#fbbf24" opacity="0.14"/>
+    <g transform="translate(244,102)"><path fill="#fbbf24" d="M0,-8 L2.4,-2.6 L8.2,-2.2 L3.8,1.6 L5.2,7.4 L0,4.3 L-5.2,7.4 L-3.8,1.6 L-8.2,-2.2 L-2.4,-2.6 Z"/></g>
+    <text x="272" y="107" class="lbl">Total Stars</text>
+    <text x="563" y="108" text-anchor="end" class="val" style="fill:#fbbf24">56</text>
+  </g>
+<g class="row" style="animation-delay:0.27s">
+    <rect x="215" y="128" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="215" y="128" width="4" height="36" rx="2" fill="#a78bfa"/>
+    <circle cx="244" cy="146" r="14" fill="#a78bfa" opacity="0.14"/>
+    <g transform="translate(244,146)"><circle r="4" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9,0 H-4 M4,0 H9" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="272" y="151" class="lbl">Total Commits</text>
+    <text x="563" y="152" text-anchor="end" class="val" style="fill:#a78bfa">551</text>
+  </g>
+<g class="row" style="animation-delay:0.39s">
+    <rect x="215" y="172" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="215" y="172" width="4" height="36" rx="2" fill="#58a6ff"/>
+    <circle cx="244" cy="190" r="14" fill="#58a6ff" opacity="0.14"/>
+    <g transform="translate(244,190)"><circle cx="-4" cy="-5.5" r="2.3" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-4" cy="5.5" r="2.3" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="5.5" r="2.3" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4,-3.2 V3.2 M5,3.2 V-4 H2 M4,-6.5 L5,-4 L6.5,-6" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="272" y="195" class="lbl">Pull Requests</text>
+    <text x="563" y="196" text-anchor="end" class="val" style="fill:#58a6ff">0</text>
+  </g>
+<g class="row" style="animation-delay:0.51s">
+    <rect x="215" y="216" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="215" y="216" width="4" height="36" rx="2" fill="#f97316"/>
+    <circle cx="244" cy="234" r="14" fill="#f97316" opacity="0.14"/>
+    <g transform="translate(244,234)"><circle r="7.5" fill="none" stroke="#f97316" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-3.5 V1.5" fill="none" stroke="#f97316" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cy="4.3" r="0.9" fill="#f97316" stroke="none"/></g>
+    <text x="272" y="239" class="lbl">Issues Opened</text>
+    <text x="563" y="240" text-anchor="end" class="val" style="fill:#f97316">1</text>
+  </g>
+<g class="row" style="animation-delay:0.63s">
+    <rect x="215" y="260" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="215" y="260" width="4" height="36" rx="2" fill="#3fb950"/>
+    <circle cx="244" cy="278" r="14" fill="#3fb950" opacity="0.14"/>
+    <g transform="translate(244,278)"><rect x="-6" y="-8" width="12" height="16" rx="2.2" fill="none" stroke="#3fb950" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6,3 H6 M-2.5,6 H2.5" fill="none" stroke="#3fb950" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="272" y="283" class="lbl">Contributed To</text>
+    <text x="563" y="284" text-anchor="end" class="val" style="fill:#3fb950">1</text>
+  </g>
+
+  <text x="570" y="308" text-anchor="end" class="sub" style="font-size:10.5px;fill:#6e7681">updated 05 Dec 2026 UTC</text>
+</svg>

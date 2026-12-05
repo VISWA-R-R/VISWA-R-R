@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="Top languages for VISWA-R-R">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1233"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+    <clipPath id="clip"><rect x="1" y="1" width="598" height="318" rx="18"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+    .sub { font-size: 12.5px; fill: #8b949e; }
+    .orb1 { animation: drift1 9s ease-in-out infinite alternate; }
+    .orb2 { animation: drift2 11s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform: translate(-40px, 30px); } }
+    @keyframes drift2 { to { transform: translate(50px, -25px); } }
+
+    .lbl { font-size: 14px; fill: #c9d1d9; }
+    .pct { font-size: 14px; font-weight: 700; }
+    .big { font-size: 34px; font-weight: 800; fill: #ffffff; }
+    .tiny { font-size: 10.5px; font-weight: 700; fill: #a78bfa; letter-spacing: 2px; }
+    .seg { animation: seg 1.2s ease-out both; }
+    @keyframes seg { from { stroke-dasharray: 0 414.7; } }
+    .row { opacity: 0; animation: slide .6s ease-out forwards; }
+    @keyframes slide { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+    .bar { transform-box: fill-box; transform-origin: left center; animation: grow 1s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    .spin { transform-origin: 140px 182px; animation: spin 40s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <rect x="1" y="1" width="598" height="318" rx="18" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <circle class="orb1" cx="530" cy="40" r="80" fill="#a78bfa" opacity="0.16" filter="url(#blur)"/>
+    <circle class="orb2" cx="60" cy="290" r="80" fill="#58a6ff" opacity="0.12" filter="url(#blur)"/>
+  </g>
+  <rect x="1" y="1" width="598" height="318" rx="18" fill="none" stroke="#30363d" stroke-width="2"/>
+
+  <text x="30" y="44" class="title">Top Languages</text>
+  <text x="30" y="64" class="sub">@VISWA-R-R · by repository</text>
+
+  <circle class="spin" cx="140" cy="182" r="88.0" fill="none" stroke="#30363d" stroke-width="1.2" stroke-dasharray="2 9"/>
+  <circle cx="140" cy="182" r="66" fill="none" stroke="#21262d" stroke-width="28"/>
+  <circle class="seg" style="animation-delay:0.00s" cx="140" cy="182" r="66" fill="none" stroke="#b07219" stroke-width="28" stroke-dasharray="204.35 210.35" stroke-dashoffset="-0.00" transform="rotate(-90 140 182)"><title>Java</title></circle>
+<circle class="seg" style="animation-delay:0.18s" cx="140" cy="182" r="66" fill="none" stroke="#f1e05a" stroke-width="28" stroke-dasharray="100.67 314.02" stroke-dashoffset="-207.35" transform="rotate(-90 140 182)"><title>JavaScript</title></circle>
+<circle class="seg" style="animation-delay:0.36s" cx="140" cy="182" r="66" fill="none" stroke="#663399" stroke-width="28" stroke-dasharray="31.56 383.13" stroke-dashoffset="-311.02" transform="rotate(-90 140 182)"><title>CSS</title></circle>
+<circle class="seg" style="animation-delay:0.54s" cx="140" cy="182" r="66" fill="none" stroke="#e34c26" stroke-width="28" stroke-dasharray="31.56 383.13" stroke-dashoffset="-345.58" transform="rotate(-90 140 182)"><title>HTML</title></circle>
+<circle class="seg" style="animation-delay:0.72s" cx="140" cy="182" r="66" fill="none" stroke="#3572A5" stroke-width="28" stroke-dasharray="31.56 383.13" stroke-dashoffset="-380.13" transform="rotate(-90 140 182)"><title>Python</title></circle>
+  <text x="140" y="172" text-anchor="middle" class="tiny">REPOS</text>
+  <text x="140" y="206" text-anchor="middle" class="big">15</text>
+
+  <g class="row" style="animation-delay:0.20s">
+    <circle cx="298" cy="89" r="6" fill="#b07219"/>
+    <text x="313" y="94" class="lbl">Java</text>
+    <text x="570" y="94" text-anchor="end" class="pct" style="fill:#b07219">50%</text>
+    <rect x="298" y="105" width="272" height="8" rx="4" fill="#21262d"/>
+    <rect class="bar" style="animation-delay:0.40s" x="298" y="105" width="136.0" height="8" rx="4" fill="#b07219"/>
+  </g>
+<g class="row" style="animation-delay:0.32s">
+    <circle cx="298" cy="133" r="6" fill="#f1e05a"/>
+    <text x="313" y="138" class="lbl">JavaScript</text>
+    <text x="570" y="138" text-anchor="end" class="pct" style="fill:#f1e05a">25%</text>
+    <rect x="298" y="149" width="272" height="8" rx="4" fill="#21262d"/>
+    <rect class="bar" style="animation-delay:0.52s" x="298" y="149" width="68.0" height="8" rx="4" fill="#f1e05a"/>
+  </g>
+<g class="row" style="animation-delay:0.44s">
+    <circle cx="298" cy="177" r="6" fill="#663399"/>
+    <text x="313" y="182" class="lbl">CSS</text>
+    <text x="570" y="182" text-anchor="end" class="pct" style="fill:#663399">8%</text>
+    <rect x="298" y="193" width="272" height="8" rx="4" fill="#21262d"/>
+    <rect class="bar" style="animation-delay:0.64s" x="298" y="193" width="22.7" height="8" rx="4" fill="#663399"/>
+  </g>
+<g class="row" style="animation-delay:0.56s">
+    <circle cx="298" cy="221" r="6" fill="#e34c26"/>
+    <text x="313" y="226" class="lbl">HTML</text>
+    <text x="570" y="226" text-anchor="end" class="pct" style="fill:#e34c26">8%</text>
+    <rect x="298" y="237" width="272" height="8" rx="4" fill="#21262d"/>
+    <rect class="bar" style="animation-delay:0.76s" x="298" y="237" width="22.7" height="8" rx="4" fill="#e34c26"/>
+  </g>
+<g class="row" style="animation-delay:0.68s">
+    <circle cx="298" cy="265" r="6" fill="#3572A5"/>
+    <text x="313" y="270" class="lbl">Python</text>
+    <text x="570" y="270" text-anchor="end" class="pct" style="fill:#3572A5">8%</text>
+    <rect x="298" y="281" width="272" height="8" rx="4" fill="#21262d"/>
+    <rect class="bar" style="animation-delay:0.88s" x="298" y="281" width="22.7" height="8" rx="4" fill="#3572A5"/>
+  </g>
+
+  <text x="570" y="308" text-anchor="end" class="sub" style="font-size:10.5px;fill:#6e7681">updated 05 Dec 2026 UTC</text>
+</svg>

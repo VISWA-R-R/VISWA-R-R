@@ -29,7 +29,7 @@
   <line x1="283" y1="40" x2="283" y2="200" stroke="#30363d" stroke-width="1.5"/>
   <line x1="567" y1="40" x2="567" y2="200" stroke="#30363d" stroke-width="1.5"/>
 
-  <text x="141" y="108" text-anchor="middle" class="big">567</text>
+  <text x="141" y="108" text-anchor="middle" class="big">568</text>
   <text x="141" y="140" text-anchor="middle" class="label">TOTAL CONTRIBUTIONS</text>
   <text x="141" y="164" text-anchor="middle" class="sub">Since Aug 2026</text>
 
