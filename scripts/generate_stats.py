@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Generates two SVGs for the profile README from REAL GitHub data:
+Generates four SVGs for the profile README from REAL GitHub data:
 
   assets/github-streak.svg              total / current streak / longest streak
   assets/github-contribution-graph.svg  MONTHLY report (current calendar month,
                                         day 1 -> last day, one point per day)
+  assets/github-stats-card.svg          animated stats card (stars, commits, PRs...)
+  assets/github-languages.svg           animated top-languages donut
 
 Auth: uses the first token found in GH_PAT, GH_TOKEN, GITHUB_TOKEN.
 
@@ -28,6 +30,8 @@ USERNAME = "VISWA-R-R"
 OUT_DIR = "assets"
 STREAK_FILE = os.path.join(OUT_DIR, "github-streak.svg")
 GRAPH_FILE = os.path.join(OUT_DIR, "github-contribution-graph.svg")
+STATS_FILE = os.path.join(OUT_DIR, "github-stats-card.svg")
+LANGS_FILE = os.path.join(OUT_DIR, "github-languages.svg")
 
 API = "https://api.github.com/graphql"
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
@@ -249,6 +253,264 @@ def build_streak_svg(stats, updated):
 """
 
 
+
+# ----------------------------------------------------------------------------
+# Profile data (stars, commits, PRs, issues, languages)
+# ----------------------------------------------------------------------------
+def fetch_profile(token, now):
+    q = """
+    query($l:String!,$after:String){
+      user(login:$l){
+        repositories(first:100, after:$after, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC){
+          pageInfo{hasNextPage endCursor}
+          nodes{stargazerCount primaryLanguage{name color}}
+        }
+        pullRequests{totalCount}
+        issues{totalCount}
+        repositoriesContributedTo(first:1, contributionTypes:[COMMIT,PULL_REQUEST,ISSUE,PULL_REQUEST_REVIEW]){totalCount}
+      }
+    }"""
+    stars, repos, prs, issues, contrib = 0, 0, 0, 0, 0
+    langs, colors = {}, {}
+    after, first_page = None, True
+    while True:
+        user = graphql(token, q, {"l": USERNAME, "after": after})["user"]
+        if first_page:
+            prs = user["pullRequests"]["totalCount"]
+            issues = user["issues"]["totalCount"]
+            contrib = user["repositoriesContributedTo"]["totalCount"]
+            first_page = False
+        for repo in user["repositories"]["nodes"]:
+            repos += 1
+            stars += repo["stargazerCount"]
+            lang = repo["primaryLanguage"]
+            if lang:
+                langs[lang["name"]] = langs.get(lang["name"], 0) + 1
+                colors[lang["name"]] = lang["color"] or "#8b949e"
+        info = user["repositories"]["pageInfo"]
+        if not info["hasNextPage"]:
+            break
+        after = info["endCursor"]
+
+    # all-time commits = sum of every year since the account was created
+    created = graphql(token, "query($l:String!){user(login:$l){createdAt}}", {"l": USERNAME})["user"]["createdAt"]
+    created = dt.datetime.fromisoformat(created.replace("Z", "+00:00"))
+    cq = """query($l:String!,$from:DateTime!,$to:DateTime!){
+      user(login:$l){contributionsCollection(from:$from,to:$to){totalCommitContributions}}}"""
+    commits = 0
+    for year in range(created.year, now.year + 1):
+        start = max(created, dt.datetime(year, 1, 1, tzinfo=dt.timezone.utc))
+        end = min(dt.datetime(year, 12, 31, 23, 59, 59, tzinfo=dt.timezone.utc), now)
+        if start >= end:
+            continue
+        res = graphql(token, cq, {"l": USERNAME,
+                                  "from": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                  "to": end.strftime("%Y-%m-%dT%H:%M:%SZ")})
+        commits += res["user"]["contributionsCollection"]["totalCommitContributions"]
+
+    top = sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
+    return {
+        "stars": stars, "commits": commits, "prs": prs, "issues": issues,
+        "contrib": contrib, "repos": repos,
+        "langs": [(n, c, colors[n]) for n, c in top],
+    }
+
+
+def demo_profile():
+    return {
+        "stars": 56, "commits": 545, "prs": 12, "issues": 1, "contrib": 16, "repos": 24,
+        "langs": [("Java", 12, "#b07219"), ("JavaScript", 6, "#f1e05a"), ("TypeScript", 2, "#3178c6"),
+                  ("CSS", 2, "#663399"), ("Python", 2, "#3572A5")],
+    }
+
+
+# ----------------------------------------------------------------------------
+# Shared card pieces
+# ----------------------------------------------------------------------------
+def card_defs(W, H):
+    return f"""<defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1233"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+    <clipPath id="clip"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18"/></clipPath>
+  </defs>"""
+
+
+def card_background(W, H):
+    return f"""<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <circle class="orb1" cx="{W-70}" cy="40" r="80" fill="#a78bfa" opacity="0.16" filter="url(#blur)"/>
+    <circle class="orb2" cx="60" cy="{H-30}" r="80" fill="#58a6ff" opacity="0.12" filter="url(#blur)"/>
+  </g>
+  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="none" stroke="#30363d" stroke-width="2"/>"""
+
+
+CARD_CSS = """
+    text { font-family: %s; }
+    .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+    .sub { font-size: 12.5px; fill: #8b949e; }
+    .orb1 { animation: drift1 9s ease-in-out infinite alternate; }
+    .orb2 { animation: drift2 11s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform: translate(-40px, 30px); } }
+    @keyframes drift2 { to { transform: translate(50px, -25px); } }
+""" % FONT
+
+
+def icon(kind, colour):
+    st = f'fill="none" stroke="{colour}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+    if kind == "star":
+        return f'<path fill="{colour}" d="M0,-8 L2.4,-2.6 L8.2,-2.2 L3.8,1.6 L5.2,7.4 L0,4.3 L-5.2,7.4 L-3.8,1.6 L-8.2,-2.2 L-2.4,-2.6 Z"/>'
+    if kind == "commit":
+        return f'<circle r="4" {st}/><path d="M-9,0 H-4 M4,0 H9" {st}/>'
+    if kind == "pr":
+        return (f'<circle cx="-4" cy="-5.5" r="2.3" {st}/><circle cx="-4" cy="5.5" r="2.3" {st}/>'
+                f'<circle cx="5" cy="5.5" r="2.3" {st}/><path d="M-4,-3.2 V3.2 M5,3.2 V-4 H2 M4,-6.5 L5,-4 L6.5,-6" {st}/>')
+    if kind == "issue":
+        return f'<circle r="7.5" {st}/><path d="M0,-3.5 V1.5" {st}/><circle cy="4.3" r="0.9" fill="{colour}" stroke="none"/>'
+    return f'<rect x="-6" y="-8" width="12" height="16" rx="2.2" {st}/><path d="M-6,3 H6 M-2.5,6 H2.5" {st}/>'
+
+
+# ----------------------------------------------------------------------------
+# SVG: animated stats card
+# ----------------------------------------------------------------------------
+def build_stats_card(p, updated):
+    W, H = 600, 320
+    score = p["commits"] + 5 * p["stars"] + 3 * p["prs"] + 2 * p["issues"] + 2 * p["contrib"]
+    level = int(math.sqrt(score))
+    lo, hi = level ** 2, (level + 1) ** 2
+    progress = (score - lo) / (hi - lo)
+    r = 58
+    circ = 2 * math.pi * r
+    cx, cy = 105, 178
+
+    rows = [
+        ("Total Stars", p["stars"], "#fbbf24", "star"),
+        ("Total Commits", p["commits"], "#a78bfa", "commit"),
+        ("Pull Requests", p["prs"], "#58a6ff", "pr"),
+        ("Issues Opened", p["issues"], "#f97316", "issue"),
+        ("Contributed To", p["contrib"], "#3fb950", "repo"),
+    ]
+    row_svg = []
+    for i, (label, value, colour, kind) in enumerate(rows):
+        y = 84 + i * 44
+        row_svg.append(f"""<g class="row" style="animation-delay:{0.15 + i * 0.12:.2f}s">
+    <rect x="215" y="{y}" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="215" y="{y}" width="4" height="36" rx="2" fill="{colour}"/>
+    <circle cx="244" cy="{y+18}" r="14" fill="{colour}" opacity="0.14"/>
+    <g transform="translate(244,{y+18})">{icon(kind, colour)}</g>
+    <text x="272" y="{y+23}" class="lbl">{label}</text>
+    <text x="563" y="{y+24}" text-anchor="end" class="val" style="fill:{colour}">{value:,}</text>
+  </g>""")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub stats for {html.escape(USERNAME)}">
+  {card_defs(W, H)}
+  <style>{CARD_CSS}
+    .lbl {{ font-size: 14px; fill: #c9d1d9; }}
+    .val {{ font-size: 18px; font-weight: 700; }}
+    .big {{ font-size: 38px; font-weight: 800; fill: #ffffff; }}
+    .tiny {{ font-size: 10.5px; font-weight: 700; fill: #a78bfa; letter-spacing: 2px; }}
+    .row {{ opacity: 0; animation: slide .6s ease-out forwards; }}
+    @keyframes slide {{ from {{ opacity: 0; transform: translateX(22px); }} to {{ opacity: 1; transform: none; }} }}
+    .prog {{ animation: fill 1.6s ease-out forwards; }}
+    @keyframes fill {{ from {{ stroke-dasharray: 0 {circ:.1f}; }} }}
+    .pop {{ animation: pop 2.4s ease-in-out infinite; transform-origin: {cx}px {cy}px; }}
+    @keyframes pop {{ 0%,100% {{ transform: scale(1); }} 50% {{ transform: scale(1.04); }} }}
+  </style>
+  {card_background(W, H)}
+
+  <text x="30" y="44" class="title">Developer Stats</text>
+  <text x="30" y="64" class="sub">@{html.escape(USERNAME)} · all time</text>
+
+  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#21262d" stroke-width="10"/>
+  <circle class="prog" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="{circ*progress:.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})"/>
+  <g class="pop">
+    <text x="{cx}" y="{cy-18}" text-anchor="middle" class="tiny">LEVEL</text>
+    <text x="{cx}" y="{cy+16}" text-anchor="middle" class="big">{level}</text>
+  </g>
+  <text x="{cx}" y="{cy+r+30}" text-anchor="middle" class="sub">{score:,} XP · {int(progress*100)}% to next</text>
+
+  {chr(10).join(row_svg)}
+
+  <text x="{W-30}" y="{H-12}" text-anchor="end" class="sub" style="font-size:10.5px;fill:#6e7681">updated {html.escape(updated)} UTC</text>
+</svg>
+"""
+
+
+# ----------------------------------------------------------------------------
+# SVG: animated languages donut
+# ----------------------------------------------------------------------------
+def build_languages_card(p, updated):
+    W, H = 600, 320
+    langs = p["langs"] or [("No data yet", 1, "#484f58")]
+    total = sum(c for _, c, _ in langs)
+    cx, cy, r, sw = 140, 182, 66, 28
+    circ = 2 * math.pi * r
+
+    segs, cum = [], 0.0
+    for i, (name, count, colour) in enumerate(langs):
+        frac = count / total
+        length = frac * circ
+        gap = 3 if len(langs) > 1 else 0
+        dash = max(length - gap, 0.5)
+        segs.append(
+            f'<circle class="seg" style="animation-delay:{i*0.18:.2f}s" cx="{cx}" cy="{cy}" r="{r}" fill="none" '
+            f'stroke="{colour}" stroke-width="{sw}" stroke-dasharray="{dash:.2f} {circ-dash:.2f}" '
+            f'stroke-dashoffset="{-cum*circ:.2f}" transform="rotate(-90 {cx} {cy})"><title>{html.escape(name)}</title></circle>'
+        )
+        cum += frac
+
+    rows = []
+    for i, (name, count, colour) in enumerate(langs):
+        y = 94 + i * 44
+        pct = count / total * 100
+        rows.append(f"""<g class="row" style="animation-delay:{0.2 + i * 0.12:.2f}s">
+    <circle cx="298" cy="{y-5}" r="6" fill="{colour}"/>
+    <text x="313" y="{y}" class="lbl">{html.escape(name)}</text>
+    <text x="570" y="{y}" text-anchor="end" class="pct" style="fill:{colour}">{pct:.0f}%</text>
+    <rect x="298" y="{y+11}" width="272" height="8" rx="4" fill="#21262d"/>
+    <rect class="bar" style="animation-delay:{0.4 + i * 0.12:.2f}s" x="298" y="{y+11}" width="{272*pct/100:.1f}" height="8" rx="4" fill="{colour}"/>
+  </g>""")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Top languages for {html.escape(USERNAME)}">
+  {card_defs(W, H)}
+  <style>{CARD_CSS}
+    .lbl {{ font-size: 14px; fill: #c9d1d9; }}
+    .pct {{ font-size: 14px; font-weight: 700; }}
+    .big {{ font-size: 34px; font-weight: 800; fill: #ffffff; }}
+    .tiny {{ font-size: 10.5px; font-weight: 700; fill: #a78bfa; letter-spacing: 2px; }}
+    .seg {{ animation: seg 1.2s ease-out both; }}
+    @keyframes seg {{ from {{ stroke-dasharray: 0 {circ:.1f}; }} }}
+    .row {{ opacity: 0; animation: slide .6s ease-out forwards; }}
+    @keyframes slide {{ from {{ opacity: 0; transform: translateX(22px); }} to {{ opacity: 1; transform: none; }} }}
+    .bar {{ transform-box: fill-box; transform-origin: left center; animation: grow 1s ease-out both; }}
+    @keyframes grow {{ from {{ transform: scaleX(0); }} }}
+    .spin {{ transform-origin: {cx}px {cy}px; animation: spin 40s linear infinite; }}
+    @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
+  </style>
+  {card_background(W, H)}
+
+  <text x="30" y="44" class="title">Top Languages</text>
+  <text x="30" y="64" class="sub">@{html.escape(USERNAME)} · by repository</text>
+
+  <circle class="spin" cx="{cx}" cy="{cy}" r="{r+sw/2+8}" fill="none" stroke="#30363d" stroke-width="1.2" stroke-dasharray="2 9"/>
+  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#21262d" stroke-width="{sw}"/>
+  {chr(10).join(segs)}
+  <text x="{cx}" y="{cy-10}" text-anchor="middle" class="tiny">REPOS</text>
+  <text x="{cx}" y="{cy+24}" text-anchor="middle" class="big">{p["repos"]}</text>
+
+  {chr(10).join(rows)}
+
+  <text x="{W-30}" y="{H-12}" text-anchor="end" class="sub" style="font-size:10.5px;fill:#6e7681">updated {html.escape(updated)} UTC</text>
+</svg>
+"""
+
 # ----------------------------------------------------------------------------
 # SVG: MONTHLY contribution report
 # ----------------------------------------------------------------------------
@@ -457,7 +719,8 @@ def main():
     today = now.date()
     updated = now.strftime("%d %b %Y")          # date only -> no commit noise all day
 
-    counts = demo_days(today) if demo else fetch_all_days(get_token(), now)
+    token = None if demo else get_token()
+    counts = demo_days(today) if demo else fetch_all_days(token, now)
     year, month = pick_month(today)
 
     stats = compute_stats(counts, today)
@@ -468,11 +731,24 @@ def main():
     with open(GRAPH_FILE, "w", encoding="utf-8") as f:
         f.write(build_graph_svg(counts, year, month, today, updated))
 
+    # Stats + languages cards. If this part fails, the other SVGs are still saved
+    # and the previous cards are simply left as they were.
+    try:
+        profile = demo_profile() if demo else fetch_profile(token, now)
+        with open(STATS_FILE, "w", encoding="utf-8") as f:
+            f.write(build_stats_card(profile, updated))
+        with open(LANGS_FILE, "w", encoding="utf-8") as f:
+            f.write(build_languages_card(profile, updated))
+        print(f"Stats card          : {profile['stars']} stars, {profile['commits']} commits, "
+              f"{profile['prs']} PRs, {profile['issues']} issues")
+    except SystemExit as err:
+        print(f"WARNING: stats/languages cards skipped - {err}")
+
     print(f"Total contributions : {stats['total']}")
     print(f"Current streak      : {stats['current'][0]} days")
     print(f"Longest streak      : {stats['longest'][0]} days")
     print(f"Monthly graph       : {year}-{month:02d}")
-    print(f"Wrote {STREAK_FILE} and {GRAPH_FILE}")
+    print(f"Wrote SVGs to {OUT_DIR}/")
 
 
 if __name__ == "__main__":
