@@ -1,53 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
-<rect width="100%" height="100%" rx="15" fill="#0d1117"/>
-<text x="550.0" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#58a6ff">VISWA-R-R Contribution Graph</text>
-<text x="1065" y="38" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#8b949e">August 2026</text>
-<line x1="65" y1="360.00" x2="1065" y2="360.00" stroke="#21262d" stroke-width="1"/>
-<text x="53" y="364.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">0</text>
-<line x1="65" y1="304.00" x2="1065" y2="304.00" stroke="#21262d" stroke-width="1"/>
-<text x="53" y="308.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">5</text>
-<line x1="65" y1="248.00" x2="1065" y2="248.00" stroke="#21262d" stroke-width="1"/>
-<text x="53" y="252.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">9</text>
-<line x1="65" y1="192.00" x2="1065" y2="192.00" stroke="#21262d" stroke-width="1"/>
-<text x="53" y="196.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">14</text>
-<line x1="65" y1="136.00" x2="1065" y2="136.00" stroke="#21262d" stroke-width="1"/>
-<text x="53" y="140.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">18</text>
-<line x1="65" y1="80.00" x2="1065" y2="80.00" stroke="#21262d" stroke-width="1"/>
-<text x="53" y="84.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#8b949e">23</text>
-<path d="M 65.00 360.00 C 84.23 360.00, 84.23 104.35, 103.46 104.35 C 122.69 104.35, 122.69 323.48, 141.92 323.48 C 161.15 323.48, 161.15 311.30, 180.38 311.30 C 199.62 311.30, 199.62 347.83, 218.85 347.83 C 238.08 347.83, 238.08 347.83, 257.31 347.83 C 276.54 347.83, 276.54 299.13, 295.77 299.13 C 315.00 299.13, 315.00 323.48, 334.23 323.48 C 353.46 323.48, 353.46 274.78, 372.69 274.78 C 391.92 274.78, 391.92 347.83, 411.15 347.83 C 430.38 347.83, 430.38 238.26, 449.62 238.26 C 468.85 238.26, 468.85 250.43, 488.08 250.43 C 507.31 250.43, 507.31 238.26, 526.54 238.26 C 545.77 238.26, 545.77 286.96, 565.00 286.96 C 584.23 286.96, 584.23 286.96, 603.46 286.96 C 622.69 286.96, 622.69 323.48, 641.92 323.48 C 661.15 323.48, 661.15 286.96, 680.38 286.96 C 699.62 286.96, 699.62 177.39, 718.85 177.39 C 738.08 177.39, 738.08 274.78, 757.31 274.78 C 776.54 274.78, 776.54 226.09, 795.77 226.09 C 815.00 226.09, 815.00 250.43, 834.23 250.43 C 853.46 250.43, 853.46 299.13, 872.69 299.13 C 891.92 299.13, 891.92 299.13, 911.15 299.13 C 930.38 299.13, 930.38 286.96, 949.62 286.96 C 968.85 286.96, 968.85 250.43, 988.08 250.43 C 1007.31 250.43, 1007.31 250.43, 1026.54 250.43 C 1045.77 250.43, 1045.77 347.83, 1065.00 347.83 L 1065.00 360 L 65.00 360 Z" fill="#58a6ff" fill-opacity="0.12"/>
-<path d="M 65.00 360.00 C 84.23 360.00, 84.23 104.35, 103.46 104.35 C 122.69 104.35, 122.69 323.48, 141.92 323.48 C 161.15 323.48, 161.15 311.30, 180.38 311.30 C 199.62 311.30, 199.62 347.83, 218.85 347.83 C 238.08 347.83, 238.08 347.83, 257.31 347.83 C 276.54 347.83, 276.54 299.13, 295.77 299.13 C 315.00 299.13, 315.00 323.48, 334.23 323.48 C 353.46 323.48, 353.46 274.78, 372.69 274.78 C 391.92 274.78, 391.92 347.83, 411.15 347.83 C 430.38 347.83, 430.38 238.26, 449.62 238.26 C 468.85 238.26, 468.85 250.43, 488.08 250.43 C 507.31 250.43, 507.31 238.26, 526.54 238.26 C 545.77 238.26, 545.77 286.96, 565.00 286.96 C 584.23 286.96, 584.23 286.96, 603.46 286.96 C 622.69 286.96, 622.69 323.48, 641.92 323.48 C 661.15 323.48, 661.15 286.96, 680.38 286.96 C 699.62 286.96, 699.62 177.39, 718.85 177.39 C 738.08 177.39, 738.08 274.78, 757.31 274.78 C 776.54 274.78, 776.54 226.09, 795.77 226.09 C 815.00 226.09, 815.00 250.43, 834.23 250.43 C 853.46 250.43, 853.46 299.13, 872.69 299.13 C 891.92 299.13, 891.92 299.13, 911.15 299.13 C 930.38 299.13, 930.38 286.96, 949.62 286.96 C 968.85 286.96, 968.85 250.43, 988.08 250.43 C 1007.31 250.43, 1007.31 250.43, 1026.54 250.43 C 1045.77 250.43, 1045.77 347.83, 1065.00 347.83" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="65.00" cy="360.00" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>01 August 2026 - 0 contributions</title></circle>
-<circle cx="103.46" cy="104.35" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>02 August 2026 - 21 contributions</title></circle>
-<circle cx="141.92" cy="323.48" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>03 August 2026 - 3 contributions</title></circle>
-<circle cx="180.38" cy="311.30" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>04 August 2026 - 4 contributions</title></circle>
-<circle cx="218.85" cy="347.83" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>05 August 2026 - 1 contributions</title></circle>
-<circle cx="257.31" cy="347.83" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>06 August 2026 - 1 contributions</title></circle>
-<circle cx="295.77" cy="299.13" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>07 August 2026 - 5 contributions</title></circle>
-<circle cx="334.23" cy="323.48" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>08 August 2026 - 3 contributions</title></circle>
-<circle cx="372.69" cy="274.78" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>09 August 2026 - 7 contributions</title></circle>
-<circle cx="411.15" cy="347.83" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>10 August 2026 - 1 contributions</title></circle>
-<circle cx="449.62" cy="238.26" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>11 August 2026 - 10 contributions</title></circle>
-<circle cx="488.08" cy="250.43" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>12 August 2026 - 9 contributions</title></circle>
-<circle cx="526.54" cy="238.26" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>13 August 2026 - 10 contributions</title></circle>
-<circle cx="565.00" cy="286.96" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>14 August 2026 - 6 contributions</title></circle>
-<circle cx="603.46" cy="286.96" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>15 August 2026 - 6 contributions</title></circle>
-<circle cx="641.92" cy="323.48" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>16 August 2026 - 3 contributions</title></circle>
-<circle cx="680.38" cy="286.96" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>17 August 2026 - 6 contributions</title></circle>
-<circle cx="718.85" cy="177.39" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>18 August 2026 - 15 contributions</title></circle>
-<circle cx="757.31" cy="274.78" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>19 August 2026 - 7 contributions</title></circle>
-<circle cx="795.77" cy="226.09" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>20 August 2026 - 11 contributions</title></circle>
-<circle cx="834.23" cy="250.43" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>21 August 2026 - 9 contributions</title></circle>
-<circle cx="872.69" cy="299.13" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>22 August 2026 - 5 contributions</title></circle>
-<circle cx="911.15" cy="299.13" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>23 August 2026 - 5 contributions</title></circle>
-<circle cx="949.62" cy="286.96" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>24 August 2026 - 6 contributions</title></circle>
-<circle cx="988.08" cy="250.43" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>25 August 2026 - 9 contributions</title></circle>
-<circle cx="1026.54" cy="250.43" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>26 August 2026 - 9 contributions</title></circle>
-<circle cx="1065.00" cy="347.83" r="5" fill="#ffffff" stroke="#58a6ff" stroke-width="2"><title>27 August 2026 - 1 contributions</title></circle>
-<text x="65.00" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#8b949e">1</text>
-<text x="218.85" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#8b949e">5</text>
-<text x="411.15" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#8b949e">10</text>
-<text x="603.46" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#8b949e">15</text>
-<text x="795.77" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#8b949e">20</text>
-<text x="988.08" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#8b949e">25</text>
-<text x="65" y="400" font-family="Arial,sans-serif" font-size="13" fill="#8b949e">Total this month: 173</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-label="Monthly GitHub contribution report for December 2026">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1233"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .title { font-size: 24px; font-weight: 700; fill: #ffffff; }
+    .sub { font-size: 13px; fill: #8b949e; }
+    .axis { font-size: 11.5px; fill: #8b949e; }
+    .today { fill: #c4b5fd; font-weight: 700; }
+    .peak { font-size: 13px; font-weight: 700; fill: #c4b5fd; }
+    .tlabel { font-size: 11px; font-weight: 600; fill: #8b949e; letter-spacing: 1.2px; }
+    .tvalue { font-size: 30px; font-weight: 700; }
+    .wave { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawline 2.4s ease-out forwards; }
+    @keyframes drawline { to { stroke-dashoffset: 0; } }
+    .area { opacity: 0; animation: fadein 1.2s ease-out 1.2s forwards; }
+    @keyframes fadein { to { opacity: 1; } }
+    .pulse { animation: pulse 1.8s ease-out infinite; transform-origin: 202.0px 329.3px; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3); opacity: 0; } }
+  </style>
+
+  <rect x="1" y="1" width="1098" height="468" rx="18" fill="url(#bg)" stroke="#30363d" stroke-width="2"/>
+
+  <text x="40" y="44" class="title">Monthly Contribution Report</text>
+  <text x="40" y="66" class="sub">@VISWA-R-R · daily GitHub activity</text>
+  <text x="1060" y="44" text-anchor="end" class="title" style="font-size:20px;fill:#a78bfa">December 2026</text>
+  <text x="1060" y="66" text-anchor="end" class="sub">day 5 of 31</text>
+
+  <rect x="40.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="40.0" y="86" width="4" height="78" rx="2" fill="#58a6ff"/><text x="62.0" y="110" class="tlabel">CONTRIBUTIONS</text><text x="62.0" y="141" class="tvalue" style="fill:#58a6ff">24</text><text x="62.0" y="157" class="sub" style="font-size:11.5px">in December 2026</text>
+  <rect x="299.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="299.0" y="86" width="4" height="78" rx="2" fill="#3fb950"/><text x="321.0" y="110" class="tlabel">ACTIVE DAYS</text><text x="321.0" y="141" class="tvalue" style="fill:#3fb950">5/5</text><text x="321.0" y="157" class="sub" style="font-size:11.5px">days with activity</text>
+  <rect x="558.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="558.0" y="86" width="4" height="78" rx="2" fill="#a78bfa"/><text x="580.0" y="110" class="tlabel">BEST DAY</text><text x="580.0" y="141" class="tvalue" style="fill:#a78bfa">12</text><text x="580.0" y="157" class="sub" style="font-size:11.5px">1 Dec</text>
+  <rect x="817.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="817.0" y="86" width="4" height="78" rx="2" fill="#f97316"/><text x="839.0" y="110" class="tlabel">DAILY AVERAGE</text><text x="839.0" y="141" class="tvalue" style="fill:#f97316">4.8</text><text x="839.0" y="157" class="sub" style="font-size:11.5px">contributions per day</text>
+
+  <line x1="70" y1="394.0" x2="1060" y2="394.0" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"/>
+  <text x="56" y="398.0" text-anchor="end" class="axis">0</text>
+  <line x1="70" y1="345.5" x2="1060" y2="345.5" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"/>
+  <text x="56" y="349.5" text-anchor="end" class="axis">3</text>
+  <line x1="70" y1="297.0" x2="1060" y2="297.0" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"/>
+  <text x="56" y="301.0" text-anchor="end" class="axis">6</text>
+  <line x1="70" y1="248.5" x2="1060" y2="248.5" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"/>
+  <text x="56" y="252.5" text-anchor="end" class="axis">9</text>
+  <line x1="70" y1="200.0" x2="1060" y2="200.0" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"/>
+  <text x="56" y="204.0" text-anchor="end" class="axis">12</text>
+
+  <path class="area" d="M 70.00 200.00 C 86.50 200.00, 86.50 361.67, 103.00 361.67 C 119.50 361.67, 119.50 377.83, 136.00 377.83 C 152.50 377.83, 152.50 313.17, 169.00 313.17 C 185.50 313.17, 185.50 329.33, 202.00 329.33 L 202.00 394 L 70.00 394 Z" fill="url(#fill)"/><path class="wave" pathLength="1" d="M 70.00 200.00 C 86.50 200.00, 86.50 361.67, 103.00 361.67 C 119.50 361.67, 119.50 377.83, 136.00 377.83 C 152.50 377.83, 152.50 313.17, 169.00 313.17 C 185.50 313.17, 185.50 329.33, 202.00 329.33" fill="none" stroke="url(#stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70.00" cy="200.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>1 Dec 2026: 12 contributions</title></circle><circle cx="103.00" cy="361.67" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>2 Dec 2026: 2 contributions</title></circle><circle cx="136.00" cy="377.83" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>3 Dec 2026: 1 contribution</title></circle><circle cx="169.00" cy="313.17" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>4 Dec 2026: 5 contributions</title></circle><circle cx="202.00" cy="329.33" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>5 Dec 2026: 4 contributions</title></circle>
+  <circle cx="70.00" cy="200.00" r="9" fill="#a78bfa" opacity="0.28"/><text x="70.00" y="184.0" text-anchor="middle" class="peak">12</text>
+  <line x1="202.00" y1="194" x2="202.00" y2="394" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.7"/><text x="202.00" y="436" text-anchor="middle" class="axis today">today</text><circle class="pulse" cx="202.00" cy="329.33" r="5" fill="#58a6ff"/>
+
+  <text x="70.0" y="418" text-anchor="middle" class="axis">1</text>
+  <text x="103.0" y="418" text-anchor="middle" class="axis">2</text>
+  <text x="136.0" y="418" text-anchor="middle" class="axis">3</text>
+  <text x="169.0" y="418" text-anchor="middle" class="axis">4</text>
+  <text x="202.0" y="418" text-anchor="middle" class="axis today">5</text>
+  <text x="235.0" y="418" text-anchor="middle" class="axis">6</text>
+  <text x="268.0" y="418" text-anchor="middle" class="axis">7</text>
+  <text x="301.0" y="418" text-anchor="middle" class="axis">8</text>
+  <text x="334.0" y="418" text-anchor="middle" class="axis">9</text>
+  <text x="367.0" y="418" text-anchor="middle" class="axis">10</text>
+  <text x="400.0" y="418" text-anchor="middle" class="axis">11</text>
+  <text x="433.0" y="418" text-anchor="middle" class="axis">12</text>
+  <text x="466.0" y="418" text-anchor="middle" class="axis">13</text>
+  <text x="499.0" y="418" text-anchor="middle" class="axis">14</text>
+  <text x="532.0" y="418" text-anchor="middle" class="axis">15</text>
+  <text x="565.0" y="418" text-anchor="middle" class="axis">16</text>
+  <text x="598.0" y="418" text-anchor="middle" class="axis">17</text>
+  <text x="631.0" y="418" text-anchor="middle" class="axis">18</text>
+  <text x="664.0" y="418" text-anchor="middle" class="axis">19</text>
+  <text x="697.0" y="418" text-anchor="middle" class="axis">20</text>
+  <text x="730.0" y="418" text-anchor="middle" class="axis">21</text>
+  <text x="763.0" y="418" text-anchor="middle" class="axis">22</text>
+  <text x="796.0" y="418" text-anchor="middle" class="axis">23</text>
+  <text x="829.0" y="418" text-anchor="middle" class="axis">24</text>
+  <text x="862.0" y="418" text-anchor="middle" class="axis">25</text>
+  <text x="895.0" y="418" text-anchor="middle" class="axis">26</text>
+  <text x="928.0" y="418" text-anchor="middle" class="axis">27</text>
+  <text x="961.0" y="418" text-anchor="middle" class="axis">28</text>
+  <text x="994.0" y="418" text-anchor="middle" class="axis">29</text>
+  <text x="1027.0" y="418" text-anchor="middle" class="axis">30</text>
+  <text x="1060.0" y="418" text-anchor="middle" class="axis">31</text>
+
+  <circle cx="76" cy="446" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="88" y="450" class="sub" style="font-size:11.5px">active day</text>
+  <circle cx="182" cy="446" r="4.5" fill="#0d1117" stroke="#484f58" stroke-width="2.5"/>
+  <text x="194" y="450" class="sub" style="font-size:11.5px">no contributions</text>
+  <text x="1060" y="450" text-anchor="end" class="sub" style="font-size:11px;fill:#6e7681">updated 05 Dec 2026 UTC</text>
 </svg>
