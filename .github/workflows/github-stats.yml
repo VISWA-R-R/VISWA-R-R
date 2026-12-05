@@ -2,13 +2,13 @@ name: Update GitHub Stats
 
 on:
   schedule:
-    - cron: "0 */6 * * *"      # every 6 hours
-  workflow_dispatch:            # manual "Run workflow" button
+    - cron: "17 * * * *"        # every hour
+  workflow_dispatch:             # manual "Run workflow" button
   push:
     branches: [main]
     paths:
       - "scripts/generate_stats.py"
-      - ".github/workflows/update-stats.yml"
+      - ".github/workflows/github-stats.yml"
 
 permissions:
   contents: write
@@ -28,9 +28,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate SVGs
+      - name: Generate streak + monthly graph
         env:
+          # The script uses the first one that exists (GH_PAT > GH_TOKEN > GITHUB_TOKEN)
           GH_PAT: ${{ secrets.GH_PAT }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_stats.py
 
