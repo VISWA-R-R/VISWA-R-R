@@ -103,38 +103,23 @@ width="350"
 
 ## 📊 GitHub Statistics
 
-<div align="center">
-
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=VISWA-R-R&theme=tokyonight"
-  alt="GitHub Statistics"
-  width="38%"
-/>
-
 <p align="center">
-  <img
-    src="./assets/github-streak.svg?v=20261206"
-    alt="VISWA-R-R GitHub Streak"
-    width="850"
-  />
+  <img src="./assets/github-stats-card.svg" alt="VISWA-R-R GitHub Stats" width="49%" />
+  <img src="./assets/github-languages.svg" alt="VISWA-R-R Top Languages" width="49%" />
 </p>
 
-<img
-  src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=VISWA-R-R&theme=tokyonight"
-  alt="Top Languages"
-  width="38%"
-/>
-
-</div>
+<p align="center">
+  <img src="./assets/github-streak.svg" alt="VISWA-R-R GitHub Streak" width="850" />
+</p>
 
 ---
 
-## 📈 GitHub Contribution Graph
+## 📈 Monthly Contribution Report
 
 <p align="center">
   <img
-    src="./assets/github-contribution-graph.svg?v=20261206"
-    alt="VISWA-R-R Monthly GitHub Contribution Graph"
+    src="./assets/github-contribution-graph.svg"
+    alt="VISWA-R-R Monthly GitHub Contribution Report"
     width="100%"
   />
 </p>
@@ -173,6 +158,7 @@ width="350"
     alt="VISWA-R-R GitHub Contribution Snake"
   />
 </p>
+
 ---
 
 <div align="center">
