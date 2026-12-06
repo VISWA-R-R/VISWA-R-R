@@ -22,6 +22,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -633,6 +634,14 @@ def build_graph_svg(counts, year, month, today, updated):
             "    @keyframes pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3); opacity: 0; } }"
         )
 
+    if is_current:
+        header_sub = f"Today: {today.strftime('%a')} {today.day} {today.strftime('%b')} · day {elapsed} of {n}"
+        last_label = "TODAY"
+    else:
+        header_sub = f"day {elapsed} of {n}"
+        last_label = "LAST DAY"
+    last_sub = f"{through.strftime('%A')}, {short_date(through)}"
+
     # stat tiles
     tile_gap = 16
     tile_w = (W - 80 - 3 * tile_gap) / 4
@@ -640,7 +649,7 @@ def build_graph_svg(counts, year, month, today, updated):
         ("CONTRIBUTIONS", f"{total:,}", f"in {month_name}", "#58a6ff"),
         ("ACTIVE DAYS", f"{active}/{elapsed}", "days with activity", "#3fb950"),
         ("BEST DAY", f"{peak}", short_date(days[peak_i]) if peak > 0 else "no activity yet", "#a78bfa"),
-        ("DAILY AVERAGE", f"{avg:.1f}", "contributions per day", "#f97316"),
+        (last_label, f"{values[-1]}", last_sub, "#f97316"),
     ]
     tiles = []
     for k, (label, value, sub, colour) in enumerate(tiles_data):
@@ -690,7 +699,7 @@ def build_graph_svg(counts, year, month, today, updated):
   <text x="40" y="44" class="title">Monthly Contribution Report</text>
   <text x="40" y="66" class="sub">@{html.escape(USERNAME)} · daily GitHub activity</text>
   <text x="{W-40}" y="44" text-anchor="end" class="title" style="font-size:20px;fill:#a78bfa">{html.escape(month_name)}</text>
-  <text x="{W-40}" y="66" text-anchor="end" class="sub">day {elapsed} of {n}</text>
+  <text x="{W-40}" y="66" text-anchor="end" class="sub">{html.escape(header_sub)}</text>
 
   {nl.join(tiles)}
 
@@ -713,6 +722,22 @@ def build_graph_svg(counts, year, month, today, updated):
 
 
 # ----------------------------------------------------------------------------
+def bust_readme_cache(stamp):
+    """Appends ?v=<date> to the generated images in README.md so GitHub/browsers
+    never keep showing yesterday's picture. Only touches ./assets/github-*.svg."""
+    path = "README.md"
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    pattern = re.compile(r"(\./assets/github-[a-z-]+\.svg)(\?v=\d+)?")
+    new_text = pattern.sub(lambda m: f"{m.group(1)}?v={stamp}", text)
+    if new_text != text:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(new_text)
+        print(f"README image links refreshed (?v={stamp})")
+
+
 def main():
     demo = "--demo" in sys.argv
     now = dt.datetime.now(dt.timezone.utc)
@@ -743,6 +768,9 @@ def main():
               f"{profile['prs']} PRs, {profile['issues']} issues")
     except SystemExit as err:
         print(f"WARNING: stats/languages cards skipped - {err}")
+
+    if not demo:
+        bust_readme_cache(now.strftime("%Y%m%d"))
 
     print(f"Total contributions : {stats['total']}")
     print(f"Current streak      : {stats['current'][0]} days")
