@@ -2,13 +2,10 @@ name: Update GitHub Stats
 
 on:
   schedule:
-    - cron: "17 * * * *"        # every hour
+    - cron: "17 * * * *"        # every hour (GitHub may delay it a few minutes)
   workflow_dispatch:             # manual "Run workflow" button
   push:
-    branches: [main]
-    paths:
-      - "scripts/generate_stats.py"
-      - ".github/workflows/github-stats.yml"
+    branches: [main]             # any push to main also refreshes everything
 
 permissions:
   contents: write
@@ -21,6 +18,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -36,16 +34,33 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_stats.py
 
-      - name: Commit and push
+      - name: Show what was generated
+        run: |
+          date -u
+          grep -o "updated [0-9]* [A-Za-z]* [0-9]* UTC" assets/github-contribution-graph.svg || true
+          grep -o "Today: [^<]*" assets/github-contribution-graph.svg || true
+
+      - name: Commit and push (with retries)
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-streak.svg assets/github-contribution-graph.svg \
-            assets/github-stats-card.svg assets/github-languages.svg
+          git add README.md \
+                  assets/github-streak.svg \
+                  assets/github-contribution-graph.svg \
+                  assets/github-stats-card.svg \
+                  assets/github-languages.svg
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git commit -m "chore: update GitHub stats [skip ci]"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push; then
+              echo "Pushed."
+              exit 0
+            fi
+            echo "Push failed (attempt $i), retrying..."
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push after 4 attempts"
+          exit 1
