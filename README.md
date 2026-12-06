@@ -113,7 +113,7 @@ width="350"
 
 <p align="center">
   <img
-    src="./assets/github-streak.svg"
+    src="./assets/github-streak.svg?v=20261206"
     alt="VISWA-R-R GitHub Streak"
     width="850"
   />
@@ -133,7 +133,7 @@ width="350"
 
 <p align="center">
   <img
-    src="./assets/github-contribution-graph.svg"
+    src="./assets/github-contribution-graph.svg?v=20261206"
     alt="VISWA-R-R Monthly GitHub Contribution Graph"
     width="100%"
   />
