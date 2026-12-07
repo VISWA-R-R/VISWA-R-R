@@ -43,12 +43,12 @@
 
   <circle cx="105" cy="178" r="58" fill="none" stroke="#21262d" stroke-width="10"/>
   <circle class="prog" cx="105" cy="178" r="58" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round"
-          stroke-dasharray="271.8 364.4" transform="rotate(-90 105 178)"/>
+          stroke-dasharray="23.9 364.4" transform="rotate(-90 105 178)"/>
   <g class="pop">
     <text x="105" y="160" text-anchor="middle" class="tiny">LEVEL</text>
-    <text x="105" y="194" text-anchor="middle" class="big">29</text>
+    <text x="105" y="194" text-anchor="middle" class="big">30</text>
   </g>
-  <text x="105" y="266" text-anchor="middle" class="sub">885 XP · 74% to next</text>
+  <text x="105" y="266" text-anchor="middle" class="sub">904 XP · 6% to next</text>
 
   <g class="row" style="animation-delay:0.15s">
     <rect x="215" y="84" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
@@ -56,7 +56,7 @@
     <circle cx="244" cy="102" r="14" fill="#fbbf24" opacity="0.14"/>
     <g transform="translate(244,102)"><path fill="#fbbf24" d="M0,-8 L2.4,-2.6 L8.2,-2.2 L3.8,1.6 L5.2,7.4 L0,4.3 L-5.2,7.4 L-3.8,1.6 L-8.2,-2.2 L-2.4,-2.6 Z"/></g>
     <text x="272" y="107" class="lbl">Total Stars</text>
-    <text x="563" y="108" text-anchor="end" class="val" style="fill:#fbbf24">64</text>
+    <text x="563" y="108" text-anchor="end" class="val" style="fill:#fbbf24">66</text>
   </g>
 <g class="row" style="animation-delay:0.27s">
     <rect x="215" y="128" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
@@ -64,7 +64,7 @@
     <circle cx="244" cy="146" r="14" fill="#a78bfa" opacity="0.14"/>
     <g transform="translate(244,146)"><circle r="4" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9,0 H-4 M4,0 H9" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
     <text x="272" y="151" class="lbl">Total Commits</text>
-    <text x="563" y="152" text-anchor="end" class="val" style="fill:#a78bfa">561</text>
+    <text x="563" y="152" text-anchor="end" class="val" style="fill:#a78bfa">570</text>
   </g>
 <g class="row" style="animation-delay:0.39s">
     <rect x="215" y="172" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
