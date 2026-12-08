@@ -45,48 +45,48 @@
 
   <circle class="spin" cx="140" cy="182" r="88.0" fill="none" stroke="#30363d" stroke-width="1.2" stroke-dasharray="2 9"/>
   <circle cx="140" cy="182" r="66" fill="none" stroke="#21262d" stroke-width="28"/>
-  <circle class="seg" style="animation-delay:0.00s" cx="140" cy="182" r="66" fill="none" stroke="#b07219" stroke-width="28" stroke-dasharray="174.72 239.97" stroke-dashoffset="-0.00" transform="rotate(-90 140 182)"><title>Java</title></circle>
-<circle class="seg" style="animation-delay:0.18s" cx="140" cy="182" r="66" fill="none" stroke="#f1e05a" stroke-width="28" stroke-dasharray="85.86 328.83" stroke-dashoffset="-177.72" transform="rotate(-90 140 182)"><title>JavaScript</title></circle>
-<circle class="seg" style="animation-delay:0.36s" cx="140" cy="182" r="66" fill="none" stroke="#3178c6" stroke-width="28" stroke-dasharray="85.86 328.83" stroke-dashoffset="-266.59" transform="rotate(-90 140 182)"><title>TypeScript</title></circle>
-<circle class="seg" style="animation-delay:0.54s" cx="140" cy="182" r="66" fill="none" stroke="#663399" stroke-width="28" stroke-dasharray="26.62 388.07" stroke-dashoffset="-355.45" transform="rotate(-90 140 182)"><title>CSS</title></circle>
-<circle class="seg" style="animation-delay:0.72s" cx="140" cy="182" r="66" fill="none" stroke="#e34c26" stroke-width="28" stroke-dasharray="26.62 388.07" stroke-dashoffset="-385.07" transform="rotate(-90 140 182)"><title>HTML</title></circle>
+  <circle class="seg" style="animation-delay:0.00s" cx="140" cy="182" r="66" fill="none" stroke="#b07219" stroke-width="28" stroke-dasharray="162.88 251.81" stroke-dashoffset="-0.00" transform="rotate(-90 140 182)"><title>Java</title></circle>
+<circle class="seg" style="animation-delay:0.18s" cx="140" cy="182" r="66" fill="none" stroke="#3178c6" stroke-width="28" stroke-dasharray="107.58 307.11" stroke-dashoffset="-165.88" transform="rotate(-90 140 182)"><title>TypeScript</title></circle>
+<circle class="seg" style="animation-delay:0.36s" cx="140" cy="182" r="66" fill="none" stroke="#f1e05a" stroke-width="28" stroke-dasharray="79.94 334.75" stroke-dashoffset="-276.46" transform="rotate(-90 140 182)"><title>JavaScript</title></circle>
+<circle class="seg" style="animation-delay:0.54s" cx="140" cy="182" r="66" fill="none" stroke="#663399" stroke-width="28" stroke-dasharray="24.65 390.04" stroke-dashoffset="-359.40" transform="rotate(-90 140 182)"><title>CSS</title></circle>
+<circle class="seg" style="animation-delay:0.72s" cx="140" cy="182" r="66" fill="none" stroke="#e34c26" stroke-width="28" stroke-dasharray="24.65 390.04" stroke-dashoffset="-387.04" transform="rotate(-90 140 182)"><title>HTML</title></circle>
   <text x="140" y="172" text-anchor="middle" class="tiny">REPOS</text>
-  <text x="140" y="206" text-anchor="middle" class="big">17</text>
+  <text x="140" y="206" text-anchor="middle" class="big">18</text>
 
   <g class="row" style="animation-delay:0.20s">
     <circle cx="298" cy="89" r="6" fill="#b07219"/>
     <text x="313" y="94" class="lbl">Java</text>
-    <text x="570" y="94" text-anchor="end" class="pct" style="fill:#b07219">43%</text>
+    <text x="570" y="94" text-anchor="end" class="pct" style="fill:#b07219">40%</text>
     <rect x="298" y="105" width="272" height="8" rx="4" fill="#21262d"/>
-    <rect class="bar" style="animation-delay:0.40s" x="298" y="105" width="116.6" height="8" rx="4" fill="#b07219"/>
+    <rect class="bar" style="animation-delay:0.40s" x="298" y="105" width="108.8" height="8" rx="4" fill="#b07219"/>
   </g>
 <g class="row" style="animation-delay:0.32s">
-    <circle cx="298" cy="133" r="6" fill="#f1e05a"/>
-    <text x="313" y="138" class="lbl">JavaScript</text>
-    <text x="570" y="138" text-anchor="end" class="pct" style="fill:#f1e05a">21%</text>
+    <circle cx="298" cy="133" r="6" fill="#3178c6"/>
+    <text x="313" y="138" class="lbl">TypeScript</text>
+    <text x="570" y="138" text-anchor="end" class="pct" style="fill:#3178c6">27%</text>
     <rect x="298" y="149" width="272" height="8" rx="4" fill="#21262d"/>
-    <rect class="bar" style="animation-delay:0.52s" x="298" y="149" width="58.3" height="8" rx="4" fill="#f1e05a"/>
+    <rect class="bar" style="animation-delay:0.52s" x="298" y="149" width="72.5" height="8" rx="4" fill="#3178c6"/>
   </g>
 <g class="row" style="animation-delay:0.44s">
-    <circle cx="298" cy="177" r="6" fill="#3178c6"/>
-    <text x="313" y="182" class="lbl">TypeScript</text>
-    <text x="570" y="182" text-anchor="end" class="pct" style="fill:#3178c6">21%</text>
+    <circle cx="298" cy="177" r="6" fill="#f1e05a"/>
+    <text x="313" y="182" class="lbl">JavaScript</text>
+    <text x="570" y="182" text-anchor="end" class="pct" style="fill:#f1e05a">20%</text>
     <rect x="298" y="193" width="272" height="8" rx="4" fill="#21262d"/>
-    <rect class="bar" style="animation-delay:0.64s" x="298" y="193" width="58.3" height="8" rx="4" fill="#3178c6"/>
+    <rect class="bar" style="animation-delay:0.64s" x="298" y="193" width="54.4" height="8" rx="4" fill="#f1e05a"/>
   </g>
 <g class="row" style="animation-delay:0.56s">
     <circle cx="298" cy="221" r="6" fill="#663399"/>
     <text x="313" y="226" class="lbl">CSS</text>
     <text x="570" y="226" text-anchor="end" class="pct" style="fill:#663399">7%</text>
     <rect x="298" y="237" width="272" height="8" rx="4" fill="#21262d"/>
-    <rect class="bar" style="animation-delay:0.76s" x="298" y="237" width="19.4" height="8" rx="4" fill="#663399"/>
+    <rect class="bar" style="animation-delay:0.76s" x="298" y="237" width="18.1" height="8" rx="4" fill="#663399"/>
   </g>
 <g class="row" style="animation-delay:0.68s">
     <circle cx="298" cy="265" r="6" fill="#e34c26"/>
     <text x="313" y="270" class="lbl">HTML</text>
     <text x="570" y="270" text-anchor="end" class="pct" style="fill:#e34c26">7%</text>
     <rect x="298" y="281" width="272" height="8" rx="4" fill="#21262d"/>
-    <rect class="bar" style="animation-delay:0.88s" x="298" y="281" width="19.4" height="8" rx="4" fill="#e34c26"/>
+    <rect class="bar" style="animation-delay:0.88s" x="298" y="281" width="18.1" height="8" rx="4" fill="#e34c26"/>
   </g>
 
   <text x="570" y="308" text-anchor="end" class="sub" style="font-size:10.5px;fill:#6e7681">updated 08 Dec 2026 UTC</text>
