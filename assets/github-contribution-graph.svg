@@ -26,7 +26,7 @@
     @keyframes drawline { to { stroke-dashoffset: 0; } }
     .area { opacity: 0; animation: fadein 1.2s ease-out 1.2s forwards; }
     @keyframes fadein { to { opacity: 1; } }
-    .pulse { animation: pulse 1.8s ease-out infinite; transform-origin: 301.0px 297.0px; }
+    .pulse { animation: pulse 1.8s ease-out infinite; transform-origin: 334.0px 394.0px; }
     @keyframes pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3); opacity: 0; } }
   </style>
 
@@ -35,12 +35,12 @@
   <text x="40" y="44" class="title">Monthly Contribution Report</text>
   <text x="40" y="66" class="sub">@VISWA-R-R · daily GitHub activity</text>
   <text x="1060" y="44" text-anchor="end" class="title" style="font-size:20px;fill:#a78bfa">December 2026</text>
-  <text x="1060" y="66" text-anchor="end" class="sub">Today: Tue 8 Dec · day 8 of 31</text>
+  <text x="1060" y="66" text-anchor="end" class="sub">Today: Wed 9 Dec · day 9 of 31</text>
 
-  <rect x="40.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="40.0" y="86" width="4" height="78" rx="2" fill="#58a6ff"/><text x="62.0" y="110" class="tlabel">CONTRIBUTIONS</text><text x="62.0" y="141" class="tvalue" style="fill:#58a6ff">53</text><text x="62.0" y="157" class="sub" style="font-size:11.5px">in December 2026</text>
-  <rect x="299.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="299.0" y="86" width="4" height="78" rx="2" fill="#3fb950"/><text x="321.0" y="110" class="tlabel">ACTIVE DAYS</text><text x="321.0" y="141" class="tvalue" style="fill:#3fb950">8/8</text><text x="321.0" y="157" class="sub" style="font-size:11.5px">days with activity</text>
+  <rect x="40.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="40.0" y="86" width="4" height="78" rx="2" fill="#58a6ff"/><text x="62.0" y="110" class="tlabel">CONTRIBUTIONS</text><text x="62.0" y="141" class="tvalue" style="fill:#58a6ff">54</text><text x="62.0" y="157" class="sub" style="font-size:11.5px">in December 2026</text>
+  <rect x="299.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="299.0" y="86" width="4" height="78" rx="2" fill="#3fb950"/><text x="321.0" y="110" class="tlabel">ACTIVE DAYS</text><text x="321.0" y="141" class="tvalue" style="fill:#3fb950">8/9</text><text x="321.0" y="157" class="sub" style="font-size:11.5px">days with activity</text>
   <rect x="558.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="558.0" y="86" width="4" height="78" rx="2" fill="#a78bfa"/><text x="580.0" y="110" class="tlabel">BEST DAY</text><text x="580.0" y="141" class="tvalue" style="fill:#a78bfa">12</text><text x="580.0" y="157" class="sub" style="font-size:11.5px">1 Dec</text>
-  <rect x="817.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="817.0" y="86" width="4" height="78" rx="2" fill="#f97316"/><text x="839.0" y="110" class="tlabel">TODAY</text><text x="839.0" y="141" class="tvalue" style="fill:#f97316">6</text><text x="839.0" y="157" class="sub" style="font-size:11.5px">Tuesday, 8 Dec</text>
+  <rect x="817.0" y="86" width="243.0" height="78" rx="12" fill="#161b22" stroke="#30363d"/><rect x="817.0" y="86" width="4" height="78" rx="2" fill="#f97316"/><text x="839.0" y="110" class="tlabel">TODAY</text><text x="839.0" y="141" class="tvalue" style="fill:#f97316">0</text><text x="839.0" y="157" class="sub" style="font-size:11.5px">Wednesday, 9 Dec</text>
 
   <line x1="70" y1="394.0" x2="1060" y2="394.0" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"/>
   <text x="56" y="398.0" text-anchor="end" class="axis">0</text>
@@ -53,10 +53,10 @@
   <line x1="70" y1="200.0" x2="1060" y2="200.0" stroke="#30363d" stroke-width="1" stroke-dasharray="4 6" opacity="0.8"/>
   <text x="56" y="204.0" text-anchor="end" class="axis">12</text>
 
-  <path class="area" d="M 70.00 200.00 C 86.50 200.00, 86.50 361.67, 103.00 361.67 C 119.50 361.67, 119.50 377.83, 136.00 377.83 C 152.50 377.83, 152.50 313.17, 169.00 313.17 C 185.50 313.17, 185.50 248.50, 202.00 248.50 C 218.50 248.50, 218.50 297.00, 235.00 297.00 C 251.50 297.00, 251.50 200.00, 268.00 200.00 C 284.50 200.00, 284.50 297.00, 301.00 297.00 L 301.00 394 L 70.00 394 Z" fill="url(#fill)"/><path class="wave" pathLength="1" d="M 70.00 200.00 C 86.50 200.00, 86.50 361.67, 103.00 361.67 C 119.50 361.67, 119.50 377.83, 136.00 377.83 C 152.50 377.83, 152.50 313.17, 169.00 313.17 C 185.50 313.17, 185.50 248.50, 202.00 248.50 C 218.50 248.50, 218.50 297.00, 235.00 297.00 C 251.50 297.00, 251.50 200.00, 268.00 200.00 C 284.50 200.00, 284.50 297.00, 301.00 297.00" fill="none" stroke="url(#stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="70.00" cy="200.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>1 Dec 2026: 12 contributions</title></circle><circle cx="103.00" cy="361.67" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>2 Dec 2026: 2 contributions</title></circle><circle cx="136.00" cy="377.83" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>3 Dec 2026: 1 contribution</title></circle><circle cx="169.00" cy="313.17" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>4 Dec 2026: 5 contributions</title></circle><circle cx="202.00" cy="248.50" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>5 Dec 2026: 9 contributions</title></circle><circle cx="235.00" cy="297.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>6 Dec 2026: 6 contributions</title></circle><circle cx="268.00" cy="200.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>7 Dec 2026: 12 contributions</title></circle><circle cx="301.00" cy="297.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>8 Dec 2026: 6 contributions</title></circle>
+  <path class="area" d="M 70.00 200.00 C 86.50 200.00, 86.50 361.67, 103.00 361.67 C 119.50 361.67, 119.50 377.83, 136.00 377.83 C 152.50 377.83, 152.50 313.17, 169.00 313.17 C 185.50 313.17, 185.50 248.50, 202.00 248.50 C 218.50 248.50, 218.50 297.00, 235.00 297.00 C 251.50 297.00, 251.50 200.00, 268.00 200.00 C 284.50 200.00, 284.50 280.83, 301.00 280.83 C 317.50 280.83, 317.50 394.00, 334.00 394.00 L 334.00 394 L 70.00 394 Z" fill="url(#fill)"/><path class="wave" pathLength="1" d="M 70.00 200.00 C 86.50 200.00, 86.50 361.67, 103.00 361.67 C 119.50 361.67, 119.50 377.83, 136.00 377.83 C 152.50 377.83, 152.50 313.17, 169.00 313.17 C 185.50 313.17, 185.50 248.50, 202.00 248.50 C 218.50 248.50, 218.50 297.00, 235.00 297.00 C 251.50 297.00, 251.50 200.00, 268.00 200.00 C 284.50 200.00, 284.50 280.83, 301.00 280.83 C 317.50 280.83, 317.50 394.00, 334.00 394.00" fill="none" stroke="url(#stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70.00" cy="200.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>1 Dec 2026: 12 contributions</title></circle><circle cx="103.00" cy="361.67" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>2 Dec 2026: 2 contributions</title></circle><circle cx="136.00" cy="377.83" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>3 Dec 2026: 1 contribution</title></circle><circle cx="169.00" cy="313.17" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>4 Dec 2026: 5 contributions</title></circle><circle cx="202.00" cy="248.50" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>5 Dec 2026: 9 contributions</title></circle><circle cx="235.00" cy="297.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>6 Dec 2026: 6 contributions</title></circle><circle cx="268.00" cy="200.00" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>7 Dec 2026: 12 contributions</title></circle><circle cx="301.00" cy="280.83" r="4.5" fill="#0d1117" stroke="#58a6ff" stroke-width="2.5"><title>8 Dec 2026: 7 contributions</title></circle><circle cx="334.00" cy="394.00" r="4.5" fill="#0d1117" stroke="#484f58" stroke-width="2.5"><title>9 Dec 2026: 0 contributions</title></circle>
   <circle cx="70.00" cy="200.00" r="9" fill="#a78bfa" opacity="0.28"/><text x="70.00" y="184.0" text-anchor="middle" class="peak">12</text>
-  <line x1="301.00" y1="194" x2="301.00" y2="394" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.7"/><text x="301.00" y="436" text-anchor="middle" class="axis today">today</text><circle class="pulse" cx="301.00" cy="297.00" r="5" fill="#58a6ff"/>
+  <line x1="334.00" y1="194" x2="334.00" y2="394" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.7"/><text x="334.00" y="436" text-anchor="middle" class="axis today">today</text><circle class="pulse" cx="334.00" cy="394.00" r="5" fill="#58a6ff"/>
 
   <text x="70.0" y="418" text-anchor="middle" class="axis">1</text>
   <text x="103.0" y="418" text-anchor="middle" class="axis">2</text>
@@ -65,8 +65,8 @@
   <text x="202.0" y="418" text-anchor="middle" class="axis">5</text>
   <text x="235.0" y="418" text-anchor="middle" class="axis">6</text>
   <text x="268.0" y="418" text-anchor="middle" class="axis">7</text>
-  <text x="301.0" y="418" text-anchor="middle" class="axis today">8</text>
-  <text x="334.0" y="418" text-anchor="middle" class="axis">9</text>
+  <text x="301.0" y="418" text-anchor="middle" class="axis">8</text>
+  <text x="334.0" y="418" text-anchor="middle" class="axis today">9</text>
   <text x="367.0" y="418" text-anchor="middle" class="axis">10</text>
   <text x="400.0" y="418" text-anchor="middle" class="axis">11</text>
   <text x="433.0" y="418" text-anchor="middle" class="axis">12</text>
@@ -94,5 +94,5 @@
   <text x="88" y="450" class="sub" style="font-size:11.5px">active day</text>
   <circle cx="182" cy="446" r="4.5" fill="#0d1117" stroke="#484f58" stroke-width="2.5"/>
   <text x="194" y="450" class="sub" style="font-size:11.5px">no contributions</text>
-  <text x="1060" y="450" text-anchor="end" class="sub" style="font-size:11px;fill:#6e7681">updated 08 Dec 2026 UTC</text>
+  <text x="1060" y="450" text-anchor="end" class="sub" style="font-size:11px;fill:#6e7681">updated 09 Dec 2026 UTC</text>
 </svg>
