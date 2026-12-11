@@ -43,12 +43,12 @@
 
   <circle cx="105" cy="178" r="58" fill="none" stroke="#21262d" stroke-width="10"/>
   <circle class="prog" cx="105" cy="178" r="58" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round"
-          stroke-dasharray="113.5 364.4" transform="rotate(-90 105 178)"/>
+          stroke-dasharray="137.4 364.4" transform="rotate(-90 105 178)"/>
   <g class="pop">
     <text x="105" y="160" text-anchor="middle" class="tiny">LEVEL</text>
     <text x="105" y="194" text-anchor="middle" class="big">30</text>
   </g>
-  <text x="105" y="266" text-anchor="middle" class="sub">919 XP · 31% to next</text>
+  <text x="105" y="266" text-anchor="middle" class="sub">923 XP · 37% to next</text>
 
   <g class="row" style="animation-delay:0.15s">
     <rect x="215" y="84" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
@@ -64,7 +64,7 @@
     <circle cx="244" cy="146" r="14" fill="#a78bfa" opacity="0.14"/>
     <g transform="translate(244,146)"><circle r="4" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9,0 H-4 M4,0 H9" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
     <text x="272" y="151" class="lbl">Total Commits</text>
-    <text x="563" y="152" text-anchor="end" class="val" style="fill:#a78bfa">580</text>
+    <text x="563" y="152" text-anchor="end" class="val" style="fill:#a78bfa">584</text>
   </g>
 <g class="row" style="animation-delay:0.39s">
     <rect x="215" y="172" width="365" height="36" rx="10" fill="#161b22" stroke="#30363d"/>
@@ -91,5 +91,5 @@
     <text x="563" y="284" text-anchor="end" class="val" style="fill:#3fb950">1</text>
   </g>
 
-  <text x="570" y="308" text-anchor="end" class="sub" style="font-size:10.5px;fill:#6e7681">updated 10 Dec 2026 UTC</text>
+  <text x="570" y="308" text-anchor="end" class="sub" style="font-size:10.5px;fill:#6e7681">updated 11 Dec 2026 UTC</text>
 </svg>
